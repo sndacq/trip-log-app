@@ -25,6 +25,7 @@ export default defineConfig([
     rules: {
       "simple-import-sort/imports": "warning",
       "simple-import-sort/exports": "warning",
+      "semi": ["error", "always"]
     },
   },
 ])

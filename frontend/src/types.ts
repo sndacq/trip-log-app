@@ -1,15 +1,15 @@
 export interface Column {
-  id: 'current_location' | 'pickup_location' | 'dropoff_location' | 'hours';
+  id: 'currentLocation' | 'pickupLocation' | 'dropoffLocation' | 'hours';
   label: string;
   minWidth?: number;
   align?: 'right';
   format?: (value: number) => string;
 }
 
-export interface LogEntry {
-  id: string;
-  current_location: string;
-  pickup_location: string;
-  dropoff_location: string;
+export interface LogEntryData {
+  id?: string;
+  currentLocation: string;
+  pickupLocation: string;
+  dropoffLocation: string;
   hours: number;
 }

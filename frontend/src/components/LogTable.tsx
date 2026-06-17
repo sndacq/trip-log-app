@@ -11,7 +11,7 @@ import {
   Fab
 } from "@mui/material";
 import AddIcon from '@mui/icons-material/Add';
-import type { Column, LogEntry } from "../types";
+import type { Column, LogEntryData } from "../types";
 import { useDialog } from "../context/DialogContext";
 
 type LogTableProps = {
@@ -21,13 +21,13 @@ type LogTableProps = {
 const LogTable: FC<LogTableProps> = ({ }) => {
   const { showDialog } = useDialog();
   const columns: Column[] = [
-    { id: 'current_location', label: 'Current Location', minWidth: 170 },
-    { id: 'pickup_location', label: 'Pickup Location', minWidth: 100 },
-    { id: 'dropoff_location', label: 'Drop Off Location', minWidth: 100 },
+    { id: 'currentLocation', label: 'Current Location', minWidth: 170 },
+    { id: 'pickupLocation', label: 'Pickup Location', minWidth: 100 },
+    { id: 'dropoffLocation', label: 'Drop Off Location', minWidth: 100 },
     { id: 'hours', label: 'Hours', minWidth: 100 },
   ];
 
-  const rows: LogEntry[] = [
+  const rows: LogEntryData[] = [
 
   ];
 
@@ -97,6 +97,7 @@ const LogTable: FC<LogTableProps> = ({ }) => {
                     sx={{
                       height: 200,
                       color: 'text.secondary',
+                      padding: 0
                     }}
                   >
                     No data available
@@ -104,20 +105,20 @@ const LogTable: FC<LogTableProps> = ({ }) => {
                 </TableRow>
               )}
             </TableBody>
-            <Fab
-              size="medium"
-              color="secondary"
-              aria-label="add"
-              sx={{
-                position: 'absolute',
-                bottom: 16,
-                right: 16,
-              }}
-              onClick={handleAddEntry}
-            >
-              <AddIcon />
-            </Fab>
           </Table>
+          <Fab
+            size="medium"
+            color="secondary"
+            aria-label="add"
+            sx={{
+              position: 'absolute',
+              bottom: 16,
+              right: 16,
+            }}
+            onClick={handleAddEntry}
+          >
+            <AddIcon />
+          </Fab>
         </TableContainer>
       </Paper>
     </Box>
