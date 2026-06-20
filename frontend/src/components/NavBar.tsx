@@ -1,12 +1,8 @@
-import type { FC } from "react"
-import { Button, AppBar, Box, Toolbar, Typography, IconButton } from '@mui/material'
-import MenuIcon from "@mui/icons-material/Menu"
+import type { FC } from "react";
+import MenuIcon from "@mui/icons-material/Menu";
+import { AppBar, Box, Button, IconButton, Toolbar, Typography } from '@mui/material';
 
-type NavBarProps = {
-
-}
-
-const NavBar: FC<NavBarProps> = () => {
+const NavBar: FC = () => {
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="static">
@@ -27,7 +23,7 @@ const NavBar: FC<NavBarProps> = () => {
         </Toolbar>
       </AppBar>
     </Box>
-  )
-}
+  );
+};
 
 export default NavBar;

@@ -1,27 +1,23 @@
 import type { FC } from "react";
+import AddIcon from '@mui/icons-material/Add';
 import {
   Box,
+  Fab,
   Paper,
   Table,
+  TableBody,
+  TableCell,
   TableContainer,
   TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-  Fab
+  TableRow
 } from "@mui/material";
-import AddIcon from '@mui/icons-material/Add';
+
+import useDialog from "../hooks/useDialog";
 import type { Column, LogEntryData } from "../types";
-import { useDialog } from "../context/DialogContext";
 
-type LogTableProps = {
-
-}
-
-const LogTable: FC<LogTableProps> = ({ }) => {
+const LogTable: FC = () => {
   const { showDialog } = useDialog();
   const columns: Column[] = [
-    { id: 'currentLocation', label: 'Current Location', minWidth: 170 },
     { id: 'pickupLocation', label: 'Pickup Location', minWidth: 100 },
     { id: 'dropoffLocation', label: 'Drop Off Location', minWidth: 100 },
     { id: 'hours', label: 'Hours', minWidth: 100 },
@@ -37,14 +33,14 @@ const LogTable: FC<LogTableProps> = ({ }) => {
 
   return (
     <Box
-      component="section"
       sx={{
-        border: '1px dashed grey',
+        border: "1px dashed grey",
         width: "100%",
-        boxSizing: "border-box"
+        boxSizing: "border-box",
+        height: "100%",
       }}>
-      <Paper sx={{ width: '100%' }}>
-        <TableContainer sx={{ maxHeight: 500, minHeight: 300 }}>
+      <Paper sx={{ width: "100%", height: "100%" }}>
+        <TableContainer>
           <Table stickyHeader aria-label="sticky table">
             <TableHead>
               <TableRow>
@@ -71,7 +67,7 @@ const LogTable: FC<LogTableProps> = ({ }) => {
                 rows.map((row) => (
                   <TableRow hover key={row.id} sx={{ height: 64 }}>
                     {columns.map((column) => {
-                      const value = row[column.id];
+                      const data = row[column.id];
                       return (
                         <TableCell
                           key={column.id}
@@ -81,9 +77,7 @@ const LogTable: FC<LogTableProps> = ({ }) => {
                             padding: 0,
                           }}
                         >
-                          {column.format && typeof value === 'number'
-                            ? column.format(value)
-                            : value}
+                          {typeof data === 'number' ? data : data.value}
                         </TableCell>
                       );
                     })}
@@ -97,7 +91,8 @@ const LogTable: FC<LogTableProps> = ({ }) => {
                     sx={{
                       height: 200,
                       color: 'text.secondary',
-                      padding: 0
+                      padding: 0,
+                      borderBottom: 0,
                     }}
                   >
                     No data available
@@ -123,7 +118,7 @@ const LogTable: FC<LogTableProps> = ({ }) => {
       </Paper>
     </Box>
   );
-}
+};
 
 
 export default LogTable;

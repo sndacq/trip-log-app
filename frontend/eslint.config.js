@@ -23,9 +23,49 @@ export default defineConfig([
       "simple-import-sort": simpleImportSort,
     },
     rules: {
-      "simple-import-sort/imports": "warning",
-      "simple-import-sort/exports": "warning",
-      "semi": ["error", "always"]
+      "simple-import-sort/imports": [
+        "warn",
+        {
+          "groups": [
+            [
+              "^react$",
+              "^[a-z]",
+              "^@",
+              "^(?!react$)[a-z]"
+            ],
+            [
+              "^@/"
+            ],
+            [
+              "^~"
+            ],
+            [
+              "^\\.\\.(?!/?$)",
+              "^\\.\\./?$"
+            ],
+            [
+              "^\\./(?=.*/)(?!/?$)",
+              "^\\.(?!/?$)",
+              "^\\./?$"
+            ],
+            [
+              "^\\u0000"
+            ]
+          ]
+        }
+      ],
+      "simple-import-sort/exports": "warn",
+      "semi": [2, "always"],
+      "comma-dangle": [
+        "error",
+        {
+          "arrays": "always-multiline",
+          "objects": "always-multiline",
+          "imports": "never",
+          "exports": "never",
+          "functions": "ignore"
+        }
+      ],
     },
   },
 ])

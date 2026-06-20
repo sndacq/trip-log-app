@@ -1,24 +1,30 @@
-import { Box, TextField } from "@mui/material";
 import type { ChangeEvent, FC } from "react";
+import type { SearchBoxRetrieveResponse } from "@mapbox/search-js-core/";
+import { SearchBox } from "@mapbox/search-js-react";
+import { Box, TextField, Typography } from "@mui/material";
+
 import type { LogEntryData } from "../types";
 
 type LogFormProps = {
   formData: LogEntryData;
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  onLocationChange: (result: SearchBoxRetrieveResponse, field: string) => void;
+  onChange: (value: ChangeEvent<HTMLInputElement>) => void;
   onSubmit: () => void;
 }
 
-const LogForm: FC<LogFormProps> = ({ formData, onChange, onSubmit }) => {
-  const { currentLocation, pickupLocation, dropoffLocation, hours } = formData;
+const LogForm: FC<LogFormProps> = ({ formData, onLocationChange, onChange, onSubmit }) => {
+  const { pickupLocation, dropoffLocation, hours } = formData;
+  const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
+
   return (
     <Box
       component="form"
       id="log-form"
       sx={{
-        '& .MuiTextField-root': { m: 1, width: '25ch' },
         display: "flex",
         flexDirection: "column",
-        width: "100%"
+        width: "100%",
+        gap: 2,
       }}
       noValidate
       autoComplete="off"
@@ -27,23 +33,21 @@ const LogForm: FC<LogFormProps> = ({ formData, onChange, onSubmit }) => {
         onSubmit();
       }}
     >
-      <TextField
-        name="currentLocation"
-        label="Current Location"
-        value={currentLocation}
-        onChange={onChange}
+      <Typography variant="h6" gutterBottom>
+        Pickup Location
+      </Typography>
+      <SearchBox
+        value={pickupLocation.value}
+        accessToken={MAPBOX_TOKEN}
+        onRetrieve={(result) => onLocationChange(result, "pickupLocation")}
       />
-      <TextField
-        name="pickupLocation"
-        label="Pickup Location"
-        value={pickupLocation}
-        onChange={onChange}
-      />
-      <TextField
-        name="dropoffLocation"
-        label="Dropoff Location"
-        value={dropoffLocation}
-        onChange={onChange}
+      <Typography variant="h6" gutterBottom>
+        Dropoff Location
+      </Typography>
+      <SearchBox
+        value={dropoffLocation.value}
+        accessToken={MAPBOX_TOKEN}
+        onRetrieve={(result) => onLocationChange(result, "dropoffLocation")}
       />
       <TextField
         name="hours"
@@ -53,7 +57,7 @@ const LogForm: FC<LogFormProps> = ({ formData, onChange, onSubmit }) => {
       />
     </Box>
   );
-}
+};
 
 
 export default LogForm;

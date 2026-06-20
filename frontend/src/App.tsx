@@ -1,23 +1,26 @@
-import './App.css'
+import type { FC } from 'react';
+import { Box } from '@mui/material';
 
-import type { FC } from 'react'
-import NavBar from './components/NavBar'
-import MapPanel from './components/MapPanel'
-import TimelinePanel from './components/TimelinePanel'
-import LogTable from './components/LogTable'
+import LogTable from './components/LogTable';
+import MapPanel from './components/MapPanel';
+import TimelinePanel from './components/TimelinePanel';
+import DialogProvider from './context/DialogProvider';
 
-import { Box } from '@mui/material'
-import { DialogProvider } from './context/DialogContext'
+import './App.css';
 
 const App: FC = () => {
-
   return (
     <DialogProvider>
       <Box sx={{ width: "100%" }}>
-        <NavBar />
-        <MapPanel />
-        <TimelinePanel />
-        <LogTable />
+        <Box sx={{ display: 'flex', height: "100dvh" }}>
+          <div style={{ width: "65%" }}>
+            <MapPanel />
+            <TimelinePanel />
+          </div>
+          <div style={{ width: "35%", height: "100%" }}>
+            <LogTable />
+          </div>
+        </Box>
       </Box>
     </DialogProvider>
   );

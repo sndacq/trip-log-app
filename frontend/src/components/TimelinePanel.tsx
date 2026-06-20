@@ -1,11 +1,7 @@
 import type { FC } from "react";
 import { Box } from "@mui/material";
 
-type TimelinePanelProps = {
-
-}
-
-const TimelinePanel: FC<TimelinePanelProps> = ({ }) => {
+const TimelinePanel: FC = () => {
   return (
     <Box
       component="section"
@@ -14,12 +10,12 @@ const TimelinePanel: FC<TimelinePanelProps> = ({ }) => {
         width: "100%",
         height: "200px",
         padding: "0 48px",
-        boxSizing: "border-box"
+        boxSizing: "border-box",
       }}>
       timeline panel
     </Box>
   );
-}
+};
 
 
 export default TimelinePanel;
