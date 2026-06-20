@@ -3,5 +3,5 @@ from .views import create_route, get_routes
 
 urlpatterns = [
     path("routes/", get_routes),
-    path("routes/create", create_route),
+    path("routes/create/", create_route),
 ]

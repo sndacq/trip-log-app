@@ -55,5 +55,5 @@ def get_routes(request):
     return Response({
         "message": "Routes fetched successfully",
         "count": routes.count(),
-        "data": serializer.data,
+        "routes": serializer.data,
     })
