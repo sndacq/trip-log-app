@@ -1,10 +1,5 @@
 import type { LineString } from 'geojson';
 
-export type DialogContextType = {
-  showDialog: () => void;
-  hideDialog: () => void;
-};
-
 export interface Column {
   id: 'pickupLocation' | 'dropoffLocation' | 'hours';
   label: string;
@@ -31,17 +26,17 @@ export interface LogEntryData {
   hours: number;
 }
 
-export interface Stop {
+export interface RouteStop {
   label: string;
   longitude: number;
   latitude: number;
 }
 
-export interface SavedRoute {
+export interface Route {
   id?: number;
   name: string;
   distance?: number;
   duration?: number;
   geometry?: LineString;
-  stops: Stop[];
+  stops: RouteStop[];
 }

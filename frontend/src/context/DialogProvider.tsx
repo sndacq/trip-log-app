@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 
 import LogForm from "../components/LogForm";
+import useAppContext from "../hooks/useAppContext";
 import type { Coordinate, LocationData, LogEntryData } from "../types";
 
 import DialogContext from "./DialogContext";
@@ -29,6 +30,8 @@ const DialogProvider = ({ children }: DialogProviderProps) => {
     dropoffLocation: {} as LocationData,
     hours: 0,
   });
+
+  const { fetchRoutes } = useAppContext();
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -86,6 +89,7 @@ const DialogProvider = ({ children }: DialogProviderProps) => {
           dropoffLocation: {} as LocationData,
           hours: 0,
         });
+        fetchRoutes();
       })
       .catch((err) => console.log(err));
   };

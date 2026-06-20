@@ -1,4 +1,4 @@
-import type { FC } from "react";
+import { type FC, useEffect } from "react";
 import AddIcon from '@mui/icons-material/Add';
 import {
   Box,
@@ -12,10 +12,13 @@ import {
   TableRow
 } from "@mui/material";
 
+import useAppContext from "../hooks/useAppContext";
 import useDialog from "../hooks/useDialog";
-import type { Column, LogEntryData } from "../types";
+import type { Column } from "../types";
+import { formatDuration } from "../utils";
 
 const LogTable: FC = () => {
+  const { routes, fetchRoutes } = useAppContext();
   const { showDialog } = useDialog();
   const columns: Column[] = [
     { id: 'pickupLocation', label: 'Pickup Location', minWidth: 100 },
@@ -23,13 +26,13 @@ const LogTable: FC = () => {
     { id: 'hours', label: 'Hours', minWidth: 100 },
   ];
 
-  const rows: LogEntryData[] = [
-
-  ];
-
   const handleAddEntry = () => {
     showDialog();
   };
+
+  useEffect(() => {
+    fetchRoutes();
+  }, [fetchRoutes]);
 
   return (
     <Box
@@ -63,24 +66,18 @@ const LogTable: FC = () => {
             </TableHead>
 
             <TableBody>
-              {rows.length > 0 ? (
-                rows.map((row) => (
+              {routes.length > 0 ? (
+                routes.map((row) => (
                   <TableRow hover key={row.id} sx={{ height: 64 }}>
-                    {columns.map((column) => {
-                      const data = row[column.id];
-                      return (
-                        <TableCell
-                          key={column.id}
-                          align={column.align}
-                          sx={{
-                            height: 25,
-                            padding: 0,
-                          }}
-                        >
-                          {typeof data === 'number' ? data : data.value}
-                        </TableCell>
-                      );
-                    })}
+                    <TableCell sx={{ height: 25, padding: "0 6px" }}>
+                      {row.stops[0]?.label}
+                    </TableCell>
+                    <TableCell sx={{ height: 25, padding: 0 }}>
+                      {row.stops[1]?.label}
+                    </TableCell>
+                    <TableCell sx={{ height: 25, padding: 0 }}>
+                      {formatDuration(row.duration)}
+                    </TableCell>
                   </TableRow>
                 ))
               ) : (

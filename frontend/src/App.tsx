@@ -4,25 +4,28 @@ import { Box } from '@mui/material';
 import LogTable from './components/LogTable';
 import MapPanel from './components/MapPanel';
 import TimelinePanel from './components/TimelinePanel';
+import AppProvider from './context/AppProvider';
 import DialogProvider from './context/DialogProvider';
 
 import './App.css';
 
 const App: FC = () => {
   return (
-    <DialogProvider>
-      <Box sx={{ width: "100%" }}>
-        <Box sx={{ display: 'flex', height: "100dvh" }}>
-          <div style={{ width: "65%" }}>
-            <MapPanel />
-            <TimelinePanel />
-          </div>
-          <div style={{ width: "35%", height: "100%" }}>
-            <LogTable />
-          </div>
+    <AppProvider>
+      <DialogProvider>
+        <Box sx={{ width: "100%" }}>
+          <Box sx={{ display: 'flex', height: "100dvh" }}>
+            <div style={{ width: "65%" }}>
+              <MapPanel />
+              <TimelinePanel />
+            </div>
+            <div style={{ width: "35%", height: "100%" }}>
+              <LogTable />
+            </div>
+          </Box>
         </Box>
-      </Box>
-    </DialogProvider>
+      </DialogProvider>
+    </AppProvider>
   );
 };
 

@@ -1,7 +1,7 @@
 import { createContext } from "react";
 
-import type { DialogContextType } from "../types";
+import type { DialogContextValues } from "./types";
 
-const DialogContext = createContext<DialogContextType>({} as DialogContextType);
+const DialogContext = createContext<DialogContextValues>({} as DialogContextValues);
 
 export default DialogContext;
