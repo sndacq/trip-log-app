@@ -27,6 +27,7 @@ export interface LogEntryData {
 }
 
 export interface RouteStop {
+  id: string;
   label: string;
   longitude: number;
   latitude: number;
@@ -37,6 +38,6 @@ export interface Route {
   name: string;
   distance?: number;
   duration?: number;
-  geometry?: LineString;
+  geometry: LineString;
   stops: RouteStop[];
 }

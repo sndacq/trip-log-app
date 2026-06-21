@@ -8,6 +8,7 @@ import AppProvider from './context/AppProvider';
 import DialogProvider from './context/DialogProvider';
 
 import './App.css';
+import 'mapbox-gl/dist/mapbox-gl.css';
 
 const App: FC = () => {
   return (
